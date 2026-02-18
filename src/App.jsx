@@ -1,21 +1,32 @@
-import { usePage } from "./layout/PageContext";
+import { Routes, Route } from "react-router-dom";
 
 import Register from "./auth/Register";
 import Login from "./auth/Login";
+
 import ActivitiesPage from "./activities/ActivitiesPage";
+import ActivityDetailsPage from "./activities/ActivityDetailsPage";
+
+import Layout from "./layout/Layout";
+
+import RoutinesPage from "./routines/RoutinesPage";
+import RoutineDetails from "./routines/RoutineDetails";
+
 import Error404 from "./Error404.jsx";
 
-/**
- * Fitness Trackr is a platform where fitness enthusiasts can share their workouts and
- * discover new routines. Anyone can browse the site and make an account, and users with an
- * account will be able to upload and manage their own activities.
- */
 export default function App() {
-  const { page } = usePage();
+  return (
+    <Routes>
+      <Route path="/" element={<Layout />}>
+        <Route path="activities/:activityId" element={<ActivityDetailsPage />} />
+        <Route path="routines" element={<RoutinesPage />} />
+        <Route path="routines/:routineId" element={<RoutineDetails />} />
 
-  if (page === "register") return <Register />;
-  if (page === "login") return <Login />;
-  if (page === "activities") return <ActivitiesPage />;
+        <Route path="register" element={<Register />} />
+        <Route path="login" element={<Login />} />
+        <Route path="activities" element={<ActivitiesPage />} />
 
-  return <Error404 />;
+        <Route path="*" element={<Error404 />} />
+      </Route>
+    </Routes>
+  );
 }
